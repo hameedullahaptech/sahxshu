@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WebMarket demo - a multi-vendor marketplace for website projects." />
+  <title>WebMarket — Website Project Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="WebMarket home">
+      <span class="brand-icon">W</span>
+      <span>Web<span>Market</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#marketplace">Marketplace</a>
+      <a href="#categories">Categories</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="themeButton" aria-label="Toggle theme">☀</button>
+      <button class="button button-ghost" id="loginButton">Login</button>
+      <button class="button button-primary open-upload">Sell a Project</button>
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>New</span> Marketplace for developers & agencies</div>
+        <h1>Buy and sell <span>ready-made website projects.</span></h1>
+        <p>Discover production-ready websites, source code and customization services from trusted developers—all in one marketplace.</p>
+
+        <div class="hero-search">
+          <span>⌕</span>
+          <input id="heroSearch" type="search" placeholder="Search React, Next.js, restaurant, portfolio..." />
+          <button class="button button-primary" id="heroSearchButton">Search Projects</button>
+        </div>
+
+        <div class="hero-points">
+          <span>✓ Admin reviewed</span>
+          <span>✓ Secure purchase</span>
+          <span>✓ Source code included</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Featured marketplace project">
+        <div class="browser-card">
+          <div class="browser-top"><i></i><i></i><i></i><span>livepreview.webmarket.dev</span></div>
+          <div class="browser-image restaurant-bg">
+            <div class="mini-nav"><strong>FLAVORIA</strong><span>Home &nbsp; Menu &nbsp; Reservation</span></div>
+            <div class="mini-content">
+              <small>PREMIUM DINING</small>
+              <h2>Fresh food.<br>Bold flavor.</h2>
+              <button>Explore Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-card sales-card">
+          <span>Seller earnings</span>
+          <strong>$2,840</strong>
+          <small>↑ 18% this month</small>
+        </div>
+        <div class="floating-card rating-card">
+          <strong>4.9 ★</strong>
+          <span>Verified reviews</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>500+</strong><span>Quality projects</span></div>
+      <div><strong>120+</strong><span>Verified sellers</span></div>
+      <div><strong>1,800+</strong><span>Happy buyers</span></div>
+      <div><strong>24/7</strong><span>Marketplace support</span></div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div><span class="section-label">Browse faster</span><h2>Popular categories</h2></div>
+        <button class="text-button" id="viewAllCategories">View all categories →</button>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section marketplace-section" id="marketplace">
+      <div class="section-heading align-end">
+        <div><span class="section-label">Curated marketplace</span><h2>Featured website projects</h2><p>Admin-reviewed projects with live demos, documentation and support.</p></div>
+        <button class="button button-outline open-upload">+ Upload Your Project</button>
+      </div>
+
+      <div class="market-toolbar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="active" data-filter="all">All Projects</button>
+          <button data-filter="popular">Popular</button>
+          <button data-filter="new">Newest</button>
+          <button data-filter="premium">Premium</button>
+        </div>
+        <div class="toolbar-search"><span>⌕</span><input id="marketSearch" placeholder="Search marketplace" /></div>
+      </div>
+
+      <div class="project-grid" id="projectGrid"></div>
+      <div class="empty-state hidden" id="emptyState">No projects matched your search.</div>
+    </section>
+
+    <section class="section seller-banner">
+      <div>
+        <span class="section-label">For creators</span>
+        <h2>Turn your code into income.</h2>
+        <p>Upload your website project, reach buyers worldwide and earn on every sale. We handle discovery, payments and downloads.</p>
+        <div class="banner-actions">
+          <button class="button button-light open-upload">Start Selling</button>
+          <button class="button button-transparent" id="dashboardButton">View Seller Dashboard</button>
+        </div>
+      </div>
+      <div class="dashboard-preview">
+        <div class="dash-side"><b>W</b><i></i><i></i><i></i><i></i></div>
+        <div class="dash-main">
+          <span>Seller dashboard</span>
+          <div class="dash-stats"><div><small>Total sales</small><strong>184</strong></div><div><small>Earnings</small><strong>$8.4k</strong></div></div>
+          <div class="chart"><span style="height:36%"></span><span style="height:52%"></span><span style="height:44%"></span><span style="height:70%"></span><span style="height:58%"></span><span style="height:85%"></span><span style="height:94%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="center-heading"><span class="section-label">Simple process</span><h2>How WebMarket works</h2><p>Everything needed to buy or sell a website project safely.</p></div>
+      <div class="steps-grid">
+        <article><span>01</span><div class="step-icon">⌕</div><h3>Discover</h3><p>Browse categories, filter technologies and preview live projects.</p></article>
+        <article><span>02</span><div class="step-icon">✓</div><h3>Purchase safely</h3><p>Choose a license or customization package and complete your order.</p></article>
+        <article><span>03</span><div class="step-icon">⇩</div><h3>Download & build</h3><p>Access source files, documentation, updates and seller support.</p></article>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="pricing">
+      <div class="center-heading"><span class="section-label">Seller plans</span><h2>Start free. Grow when you sell.</h2></div>
+      <div class="pricing-grid">
+        <article><h3>Starter</h3><strong>Free</strong><p>Perfect for new sellers.</p><ul><li>3 active projects</li><li>20% marketplace fee</li><li>Basic analytics</li></ul><button class="button button-outline open-upload">Start Free</button></article>
+        <article class="featured-plan"><div class="popular-badge">Most Popular</div><h3>Creator Pro</h3><strong>$12<small>/month</small></strong><p>For serious creators and studios.</p><ul><li>Unlimited projects</li><li>12% marketplace fee</li><li>Advanced analytics</li><li>Featured seller badge</li></ul><button class="button button-primary open-upload">Choose Creator Pro</button></article>
+        <article><h3>Agency</h3><strong>$29<small>/month</small></strong><p>For teams selling at scale.</p><ul><li>Team members</li><li>8% marketplace fee</li><li>Priority review</li><li>Dedicated support</li></ul><button class="button button-outline open-upload">Choose Agency</button></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><a class="brand" href="#home"><span class="brand-icon">W</span><span>Web<span>Market</span></span></a><p>A modern marketplace for buying and selling ready-made website projects.</p></div>
+      <div><h4>Marketplace</h4><a href="#marketplace">All Projects</a><a href="#categories">Categories</a><a href="#pricing">Seller Pricing</a></div>
+      <div><h4>Company</h4><a href="#how-it-works">How it works</a><a href="#">About us</a><a href="#">Contact</a></div>
+      <div><h4>Newsletter</h4><p>Get new projects and marketplace updates.</p><div class="newsletter"><input placeholder="Email address"><button>Join</button></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 WebMarket Demo</span><span>Privacy · Terms · Licenses</span></div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <span class="section-label">Seller submission</span>
+      <h2 id="uploadTitle">Upload your website project</h2>
+      <p>This demo stores the new listing only in your browser.</p>
+      <form id="uploadForm">
+        <label>Project title<input name="title" required placeholder="e.g. Modern Restaurant Website"></label>
+        <div class="form-row">
+          <label>Category<select name="category"><option>Business</option><option>Restaurant</option><option>E-commerce</option><option>Portfolio</option><option>Healthcare</option><option>Real Estate</option></select></label>
+          <label>Price ($)<input name="price" required min="1" type="number" placeholder="49"></label>
+        </div>
+        <label>Technology<input name="technology" required placeholder="React, Next.js, HTML/CSS..."></label>
+        <label>Short description<textarea name="description" required placeholder="Explain what is included in your project"></textarea></label>
+        <label>Live demo URL<input name="demo" type="url" placeholder="https://example.com"></label>
+        <button class="button button-primary full-button" type="submit">Submit Project for Review</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
